@@ -1,6 +1,6 @@
 The terms used in AWS's IoT are somewhat confusing (due to very overloaded meanings).
 
-Here's a great map ([H/T](https://github.com/dzimine/aws-greengrass-map)):
+Here's a great map ([H/T](https://github.com/dzimine/aws-greengrass-map)) of the internal representations, which is vital for understanding the Cloudformation or API creation of IoT and Greengrass resources:
 
 [![](https://github.com/dzimine/aws-greengrass-map/raw/master/greengrass-map.png)](https://github.com/dzimine/aws-greengrass-map)
 
