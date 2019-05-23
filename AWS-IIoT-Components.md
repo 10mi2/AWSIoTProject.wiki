@@ -27,6 +27,9 @@ Building on that document, here are some clarifications:
 
 
 - **Function** - An AWS Lambda function. In the IoT case, they can run in a Greengrass core environment and access hardware directly.
+  - Unlike normal AWS Lambdas, greengrass lambdas can be "pinned" so that they are started when the greengrass core starts up and are kept open like a daemon process. The lambda handler is still called in these pinned lambdas and calls to the handler are queued instead of concurrent, so handler processing needs to be as quick as possible.
+  - Although Greengrass (as of 1.9) supports Node 8.10, which has async/await functionality, the async handler functionality of cloud lambdas ([described here](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-prog-model-handler.html)) appears to be missing and the old-style callback handler capabilities needs to be used.
+    - *If the callback is not called, then the queue gets jammed and further messages are lost until the function is reset.*
   - Unlike normal AWS Lambdas, the ones that run in Greengrass can be compiled and has a C++ API.
   - The association of a function and a greengrass core is part of the infrastructure setup via Cloudformation or the AWS Console, and that association carries with it permissions such are user/group to run as and resource access.
 
@@ -36,8 +39,11 @@ Building on that document, here are some clarifications:
   - Subscriptions are one-way, and have a source and a destination.
   - Topics are possibly two-way, meaning a device can both send and receive on the same topic, as long as there are subscriptions setup for both directions.
   - Subscriptions are part of the infrastructure (setup in Cloudformation or the AWS Console), not something typically set up by the device.
-  - Implementation detail: A labda *publishes* outgoing messages to a topic with a method call to the SDK, but incoming messages are handled by the lambda handler. In normal handler terms, an incoming message "triggers" the lambda.
+  - Implementation detail: A labda *publishes* outgoing messages to a topic with a method call to the SDK, but *incoming messages* are handled by the lambda handler. In normal handler terms, an incoming message "triggers" the lambda.
 
+- **Deployment** - Greengrass infrastructure defined in the cloud is not dynamically transmitted to running greengrass cores. They are delivered to the device when a "deployment" is triggered.
+  - *TODO: Cloudformation issues*
+  - *TODO: Deployment reset*
 
 # Appendix A - Cloudformation Thing Resource
 
