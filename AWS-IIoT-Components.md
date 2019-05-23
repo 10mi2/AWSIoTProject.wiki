@@ -28,12 +28,15 @@ Building on that document, here are some clarifications:
 
 - **Function** - An AWS Lambda function. In the IoT case, they can run in a Greengrass core environment and access hardware directly.
   - Unlike normal AWS Lambdas, the ones that run in Greengrass can be compiled and has a C++ API.
-  - The association of a function and a
+  - The association of a function and a greengrass core is part of the infrastructure setup via Cloudformation or the AWS Console, and that association carries with it permissions such are user/group to run as and resource access.
+
+- **Resource** - Relative to a lambda, a resource is a volume (mounting a directory into the lambda container), system device (anything in the `/dev/` directory), or one of several other types of local resource where access must be explicitly given.
 
 - **Subscription** - Greengrass communicates via MQTT, and that is handles via "topics," which are merely named by strings, using the forward slash (`/`) as a logical divider.
   - Subscriptions are one-way, and have a source and a destination.
   - Topics are possibly two-way, meaning a device can both send and receive on the same topic, as long as there are subscriptions setup for both directions.
   - Subscriptions are part of the infrastructure (setup in Cloudformation or the AWS Console), not something typically set up by the device.
+  - Implementation detail: A labda *publishes* outgoing messages to a topic with a method call to the SDK, but incoming messages are handled by the lambda handler. In normal handler terms, an incoming message "triggers" the lambda.
 
 
 # Appendix A - Cloudformation Thing Resource
