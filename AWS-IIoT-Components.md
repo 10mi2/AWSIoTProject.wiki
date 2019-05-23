@@ -15,9 +15,22 @@ Building on that document, here are some clarifications:
 - **Device** - "sensors, actuators, embedded micro-controllers, or smart appliances"
   - A device may be a physical thing or a logical portion of a physical thing.
   - *Concrete example:* multiple 3D printers connected to the same Raspberry Pi may *each* be treated as a device.
+  - A device may be severely limited in capabilities, such as a small microcontroller. In this case a local Greengrass core is used to provide a bridge to the larger AWS Cloud.
+
 - **Thing** - "an entry in the registry that contains attributes that describe a device."
   - More practically, the term [*thing*](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iot-thing.html) is used in the AWS API, along with a [Thing Principal](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-iot-thingprincipalattachment.html) and either a [Cognito ID](https://docs.aws.amazon.com/iot/latest/developerguide/cognito-identities.html) or a Certificate ARN. See [IoT Authentication](https://docs.aws.amazon.com/iot/latest/developerguide/iot-authentication.html).
   - A thing has its own certificate. This means that to register a thing, a unique signed certificate needs to be made for it. This is problematic for Cloudformation. In order to handle this, we used a [`AWS::CloudFormation::CustomResource`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cfn-customresource.html) that creates the certificate, associates it with a newly created thing, and then returns the private key for storing into a [`AWS::SecretsManager::Secret`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-secretsmanager-secret.html). See [Appendix A](https://github.com/10mi2/AWSIoTProject/wiki/AWS-IIoT-Components#appendix-a---cloudformation-thing-resource) at the bottom of this document.
+
+- **Greengrass Core** - A software bundle provided by and maintained by Amazon that can be installed on a computer, VM, or SBC (Single-Board Computer) such as a Raspberry Pi.
+  - It's true value is to be on an SBC and connected to hardware and sensors, forming the connection between the cloud and the things.
+  - The greengrass core can be seen as a mini-cloud, with the resources needed for all of the things on a LAN to coordinate and occasionally sync with the cloud.
+
+
+- **Function** - An AWS Lambda function. In the IoT case, they can run in a Greengrass core environment and access hardware directly.
+  - Unlike normal AWS Lambdas, the ones that run in Greengrass can be compiled and has a C++ API.
+  - The association of a function and a
+
+- ** 
 
 
 # Appendix A - Cloudformation Thing Resource
