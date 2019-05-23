@@ -1,5 +1,9 @@
 The terms used in AWS's IoT are somewhat confusing (due to very overloaded meanings).
 
+Here's a great map:
+
+[![](https://github.com/dzimine/aws-greengrass-map/raw/master/greengrass-map.png)](https://github.com/dzimine/aws-greengrass-map)
+
 Start with the [AWS Documentation](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html).
 
 Hidden in there is this snippet:
