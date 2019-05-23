@@ -30,7 +30,10 @@ Building on that document, here are some clarifications:
   - Unlike normal AWS Lambdas, the ones that run in Greengrass can be compiled and has a C++ API.
   - The association of a function and a
 
-- ** 
+- **Subscription** - Greengrass communicates via MQTT, and that is handles via "topics," which are merely named by strings, using the forward slash (`/`) as a logical divider.
+  - Subscriptions are one-way, and have a source and a destination.
+  - Topics are possibly two-way, meaning a device can both send and receive on the same topic, as long as there are subscriptions setup for both directions.
+  - Subscriptions are part of the infrastructure (setup in Cloudformation or the AWS Console), not something typically set up by the device.
 
 
 # Appendix A - Cloudformation Thing Resource
