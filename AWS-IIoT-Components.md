@@ -30,7 +30,7 @@ Building on that document, here are some clarifications:
   - The term "Core" is used in Cloudformation at two levels: At the top level is [`CoreDefinition`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-coredefinition.html), which is *referred to* by a [`CoreDefinitionVersion`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-coredefinitionversion.html) (see *Version* below) which then has a `Cores` parameter which is a *list* of exactly one [`CoreDefinitionVersion Core`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-greengrass-coredefinitionversion-core.html). (It being a list but only being able to contain one Core is a mystery, presumably for future expansion?)
 
 - **Greengrass Group** - A grouping of *exactly* one Greengrass Cores, all of which share a common configuration.
-  - Presumably AWS will support a grouping to contain multiple cores at some point. Even the AWS IOT Console has a section under Greengrass Group labelled "Cores."
+  - Presumably AWS will support a grouping to contain multiple cores at some point. Even the AWS IOT Console has a section under Greengrass Group labeled "Cores."
 
 - **Function** - An AWS Lambda function. In the IoT case, they can run in a Greengrass core environment and access hardware directly.
   - Unlike normal AWS Lambdas, greengrass lambdas can be "pinned" so that they are started when the greengrass core starts up and are kept open like a daemon process. The lambda handler is still called in these pinned lambdas and calls to the handler are queued instead of concurrent, so handler processing needs to be as quick as possible.
