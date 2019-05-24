@@ -41,9 +41,10 @@ Building on that document, here are some clarifications:
   - Subscriptions are part of the infrastructure (setup in Cloudformation or the AWS Console), not something typically set up by the device.
   - Implementation detail: A labda *publishes* outgoing messages to a topic with a method call to the SDK, but *incoming messages* are handled by the lambda handler. In normal handler terms, an incoming message "triggers" the lambda.
 
-- **Deployment** - Greengrass infrastructure defined in the cloud is not dynamically transmitted to running greengrass cores. They are delivered to the device when a "deployment" is triggered.
-  - *TODO: Cloudformation issues*
-  - *TODO: Deployment reset*
+- **Deployment** - Greengrass infrastructure defined in the cloud is not dynamically transmitted to running greengrass groups. They are delivered to the device when a "deployment" is triggered.
+  - Once a greengrass group configuration has been deployed, it can no longer be deleted until the deployment has been reset.
+  - When using a cloud formation template to deploy a greengrass group ([`AWS::Greengrass::Group`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-group.html)), when changed and redeployed (cloud formation "deploy", not greengrass "deploy") it will create a new greengrass group, then attempt to delete the old one, which will fail if the greengrass group has been deployed without being reset.
+    - To mitigate this, use a separate [`AWS::Greengrass::GroupVersion`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-groupversion.html) instead of a `InitialVersion` property of the `AWS::Greengrass::Group`.
 
 # Appendix A - Cloudformation Thing Resource
 
