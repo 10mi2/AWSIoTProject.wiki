@@ -47,7 +47,7 @@ Building on that document, here are some clarifications:
     - To mitigate this, use a separate [`AWS::Greengrass::GroupVersion`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-groupversion.html) instead of the `InitialVersion` property of the `AWS::Greengrass::Group`.
 
 - **Version** - In the [Greengrass cloudformation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Greengrass.html) structures, every resource (`ConnectorDefinition`, `CoreDefinition`, `DeviceDefinition`, `FunctionDefinition`, `Group`, `LoggerDefinition`, `ResourceDefinition`, and `SubscriptionDefinition`) has a related `*Version` type. They use of the word *version* here is very confusing.
-  - *These `*Version` types describe the actual resources*, and they each refer to a non-`*Version` that is usually very simple.
+  - *These `*Version` types describe the actual resources*, and they each refer to a non-`*Version` that is usually very simple. i.e. a `AWS::Greengrass::GroupVersion` has a property called `GroupId` that is a `!Ref` to a `AWS::Greengrass::Group`
   - Several resources have an `InitialVersion` property that is of the `*Version` type, *not a reference to one.* The `InitialVersion` all report "Update requires: Replacement" meaning that changing the content of `InitialVersion` requires a complete delete and creation cycle for the parent object. Generally, they're not worth this. See [Appendix B](#appendix-b---example-usage-of-a-version) for a simple example.
 
 # Appendix A - Cloudformation Thing Resource
