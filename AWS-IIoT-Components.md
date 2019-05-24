@@ -45,7 +45,7 @@ Building on that document, here are some clarifications:
   - Subscriptions are one-way, and have a source and a destination.
   - Topics are possibly two-way, meaning a device can both send and receive on the same topic, as long as there are subscriptions setup for both directions.
   - Subscriptions are part of the infrastructure (setup in Cloudformation or the AWS Console), not something typically set up by the device.
-  - Implementation detail: A labda *publishes* outgoing messages to a topic with a method call to the SDK, but *incoming messages* are handled by the lambda handler. In normal handler terms, an incoming message "triggers" the lambda.
+  - Implementation detail: A labda *publishes* outgoing messages to a topic with a method call to the SDK, but *incoming messages* are handled by the lambda handler. In normal handler terms, an incoming message "triggers" the lambda. This is still the case for pinned lambdas.
 
 - **Deployment** - Greengrass infrastructure defined in the cloud is not dynamically transmitted to running greengrass groups. They are delivered to the device when a "deployment" is triggered.
   - Once a greengrass group configuration has been deployed, it can no longer be deleted until the deployment has been reset.
