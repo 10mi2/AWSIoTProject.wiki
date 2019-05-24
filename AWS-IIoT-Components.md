@@ -44,7 +44,11 @@ Building on that document, here are some clarifications:
 - **Deployment** - Greengrass infrastructure defined in the cloud is not dynamically transmitted to running greengrass groups. They are delivered to the device when a "deployment" is triggered.
   - Once a greengrass group configuration has been deployed, it can no longer be deleted until the deployment has been reset.
   - When using a cloud formation template to deploy a greengrass group ([`AWS::Greengrass::Group`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-group.html)), when changed and redeployed (cloud formation "deploy", not greengrass "deploy") it will create a new greengrass group, then attempt to delete the old one, which will fail if the greengrass group has been deployed without being reset.
-    - To mitigate this, use a separate [`AWS::Greengrass::GroupVersion`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-groupversion.html) instead of a `InitialVersion` property of the `AWS::Greengrass::Group`.
+    - To mitigate this, use a separate [`AWS::Greengrass::GroupVersion`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-greengrass-groupversion.html) instead of the `InitialVersion` property of the `AWS::Greengrass::Group`.
+
+- **Version** - In the [Greengrass cloudformation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/AWS_Greengrass.html) structures, every resource (`ConnectorDefinition`, `CoreDefinition`, `DeviceDefinition`, `FunctionDefinition`, `Group`, `LoggerDefinition`, `ResourceDefinition`, and `SubscriptionDefinition`) has a related `*Version` type. They use of the word *version* here is very confusing.
+  - *These `*Version` types describe the actual resources*, and they each refer to a non-`*Version` that is usually very simple.
+  - Several resources have an `InitialVersion` property that is of the `*Version` type, *not a reference to one.* The `InitialVersion` all report "Update requires: Replacement" meaning that changing the content of `InitialVersion` requires a complete delete and creation cycle for the parent object. Generally, they're not worth this. See [Appendix B](#appendix-b---example-usage-of-a-version) for a simple example.
 
 # Appendix A - Cloudformation Thing Resource
 
@@ -233,4 +237,44 @@ And third and least interesting is the `AWS::IAM::Role` that grants the `AWS::Cl
             - iam:DeleteRole
             - iam:PassRole
             Resource: !Sub "arn:aws:iam::${AWS::AccountId}:role/greengrass_cfn_${AWS::StackName}_ServiceRole"
+```
+
+# Appendix B - Example usage of a `*Version`
+
+Correct way:
+
+```yaml
+  MyGreengrassGroup:
+    Type: "AWS::Greengrass::Group"
+    Properties:
+      Name: !Ref AWS::StackName
+      RoleArn: !GetAtt MyGreengrassResourceRole.Arn
+
+  GrrengrassGroupVersion:
+    Type: AWS::Greengrass::GroupVersion
+    Properties:
+      GroupId: !Ref MyGreengrassGroup
+      CoreDefinitionVersionArn: !Ref MyGreengrassCoreDefinitionVersion
+      DeviceDefinitionVersionArn: !Ref MyDeviceDefinitionVersion
+      FunctionDefinitionVersionArn: !Ref MyFunctionDefinitionVersion
+      SubscriptionDefinitionVersionArn: !Ref MySubscriptionDefinitionVersion
+      LoggerDefinitionVersionArn: !Ref MyLoggerDefinitionVersion
+      ResourceDefinitionVersionArn: !Ref MyGPIOResourceDefinitionVersion
+```
+
+**Wrong way** with `IntialVersion` (see above for why):
+
+```yaml
+  MyGreengrassGroup:
+    Type: "AWS::Greengrass::Group"
+    Properties:
+      Name: !Ref AWS::StackName
+      RoleArn: !GetAtt MyGreengrassResourceRole.Arn
+      InitialVersion:
+        CoreDefinitionVersionArn: !Ref MyGreengrassCoreDefinitionVersion
+        DeviceDefinitionVersionArn: !Ref MyDeviceDefinitionVersion
+        FunctionDefinitionVersionArn: !Ref MyFunctionDefinitionVersion
+        SubscriptionDefinitionVersionArn: !Ref MySubscriptionDefinitionVersion
+        LoggerDefinitionVersionArn: !Ref MyTestLoggerDefinitionVersion
+        ResourceDefinitionVersionArn: !Ref MyGPIOResourceDefinitionVersion
 ```
