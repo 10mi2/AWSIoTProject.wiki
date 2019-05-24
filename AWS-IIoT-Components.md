@@ -6,7 +6,7 @@ Here's a great map ([H/T](https://read.acloud.guru/aws-greengrass-the-missing-ma
 
 Start with the [AWS Documentation](https://docs.aws.amazon.com/iot/latest/developerguide/what-is-aws-iot.html).
 
-Hidden in there is this snippet:
+Hidden in there is this snippet (emphasis added):
 
 > [...] the resources required for your device: a **thing**, a **certificate**, and one or more policies. A **thing** is an entry in the registry that contains attributes that describe a device. Devices use certificates to authenticate with AWS IoT. Policies determine which operations a device can perform in AWS IoT.
 
