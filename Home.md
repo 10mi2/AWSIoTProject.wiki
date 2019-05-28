@@ -13,3 +13,5 @@ The following topics will be made links as the documents are written:
 - CI/CD Practices with AWS Greengrass
 
 - Using AWS SAM (Serverless Application Model) with AWS Greengrass
+
+- Onboarding and Auth of delivered products using IIoT  in Direct, OEM, Enterprise, and OEM+Enterprise scenarios
