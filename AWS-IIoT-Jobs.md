@@ -141,10 +141,13 @@ async function loadNextJob() {
 async function executeJob(execution) {
   let status = "REJECTED";
 
-  if (
-    execution.jobDocument &&
-    true /* other jobDocument tests here */
-  ) {
+  if (execution.jobDocument) {
+    // Note that startNextPendingJobExecution returns the execution.jobDocument as a string,
+    // but the notify-next MQTT handler parses it into an object.
+    let jobDocument =
+    typeof execution.jobDocument === "string"
+        ? JSON.parse(execution.jobDocument)
+        : execution.jobDocument;
     /* do something with jobDocument */
     status = "SUCCEEDED";
   }
