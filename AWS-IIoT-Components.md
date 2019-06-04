@@ -39,6 +39,8 @@ Building on that document, here are some clarifications:
     - **IMPORTANT:** *If the callback is not called, then the queue gets jammed and further messages are lost until the function is reset.*
   - Unlike normal **AWS Lambdas**, the ones that run in **Greengrass** can be compiled using a C++ API.
   - The association of a **Function** and a **Greengrass Core** is part of the infrastructure setup via Cloudformation or the AWS Console, and that association carries with it permissions such are user/group to run as and resource access.
+  - **Note**:
+    > Existing Lambda functions that use Node.js 6.10 runtime can still run on Greengrass core, but they can’t be updated after 5/30/2019. Please refer to [AWS Lambda Runtimes Support Policy](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html).
 
 - **Resource** - Relative to a **Function / Greengrass Lambda**, a **Resource** is a volume (mounting a directory into the lambda container), system device (anything in the `/dev/` directory), or one of [several other types of local resource](https://docs.aws.amazon.com/greengrass/latest/apireference/definitions-resource.html) where access must be explicitly given.
   - Of note, the `/sys/` directory cannot be exposed via a *Resource**, and lambdas that need to use `/sys/` must be run as root, which is not recommended.
