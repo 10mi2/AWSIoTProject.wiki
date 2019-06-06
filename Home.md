@@ -8,6 +8,8 @@ The following topics will be made links as the documents are written:
 
 - [AWS IIoT components and how they interact](AWS-IIoT-Components)
 
+- [AWS IIoT Jobs](https://github.com/10mi2/AWSIoTProject/wiki/AWS-IIoT-Jobs)
+
 - Infrastructure-as-code with AWS Greengrass (Cloudformation and beyond)
 
 - CI/CD Practices with AWS Greengrass
